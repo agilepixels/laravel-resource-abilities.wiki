@@ -1,0 +1,5 @@
+1. [Home](/home)
+2. [Installation](/installation)
+3. [Resource setup](/resource-setup)
+4. [Checking actions](/checking-actions)
+5. [WhenLoaded helpers](/whenloaded-helpers)
