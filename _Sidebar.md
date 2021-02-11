@@ -1,4 +1,4 @@
-[Home](/agilepixels/laravel-resource-abilities/wiki/Home)
+[Home](/agilepixels/laravel-resource-abilities/wiki)
 
 [Installation](/agilepixels/laravel-resource-abilities/wiki/Installation)
 
