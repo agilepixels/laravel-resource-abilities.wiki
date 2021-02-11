@@ -1,5 +1,3 @@
-## Adding traits
-
 This package gives you precise control over which abilities should be checked when hydrating your API resources. Some 
 extra methods have to be added to your models and API resources. In your [models](https://laravel.com/docs/master/eloquent#eloquent-model-conventions), 
 add the `HasAbilities` trait.
