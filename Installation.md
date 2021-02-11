@@ -1,5 +1,3 @@
-## Installation
-
 You can install this package via composer:
 
 ```bash
