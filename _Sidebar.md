@@ -1,5 +1,9 @@
-[Home](/agilepixels/laravel-resource-abilities/wiki/home)
-[Installation](/agilepixels/laravel-resource-abilities/wiki/installation)
-[Resource setup](/agilepixels/laravel-resource-abilities/wiki/resource-setup)
-[Checking actions](/agilepixels/laravel-resource-abilities/wiki/checking-actions)
+[Home](/agilepixels/laravel-resource-abilities/wiki/Home)
+
+[Installation](/agilepixels/laravel-resource-abilities/wiki/Installation)
+
+[Resource setup](/agilepixels/laravel-resource-abilities/wiki/Resource-setup)
+
+[Checking actions](/agilepixels/laravel-resource-abilities/wiki/Checking-actions)
+
 [WhenLoaded helpers](/agilepixels/laravel-resource-abilities/wiki/WhenLoaded-helpers)
