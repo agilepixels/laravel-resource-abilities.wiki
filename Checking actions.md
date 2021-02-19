@@ -15,13 +15,13 @@ model itself or in the query builder.
 
 ### Adding abilities on model level
 
-If your route is working with just one model, you can add an ability using the `addAbility()` method provided in the
+If your route is working with just one model, you can add an ability using the `checkAbility()` method provided in the
 `HasAbilities` trait. Typically, your controller should look something like this:
 
 ```php
 public function show(Post $post)
 {
-    $post->addAbility('update');
+    $post->checkAbility('update');
 
     return PostResource::make($post);
 }
@@ -48,15 +48,15 @@ Of course, you may want to check multiple actions. This can be done in several w
 
 ```php
 // comma separated
-$post->addAbility('view', 'update', 'delete');
+$post->checkAbility('view', 'update', 'delete');
 
 // using an array
-$post->addAbility(['view', 'update', 'delete']);
+$post->checkAbility(['view', 'update', 'delete']);
 
-// multiple addAbility() calls
-$post->addAbility('view')
-    ->addAbility('update')
-    ->addAbility('delete');
+// multiple checkAbility() calls
+$post->checkAbility('view')
+    ->checkAbility('update')
+    ->checkAbility('delete');
 ```
 
 #### Adding abilities on builder level
@@ -71,7 +71,7 @@ public function index()
 {
     return PostResource::collection(
         Post::query()
-            ->addAbility('update')
+            ->checkAbility('update')
             ->get()
     );
 }
@@ -88,8 +88,8 @@ public function index()
 {
     return PostResource::collection(
         Post::query()
-            ->with(['author' => fn (BelongsTo $belongsTo) => $belongsTo->addAbility('view')])
-            ->addAbility('update')
+            ->with(['author' => fn (BelongsTo $belongsTo) => $belongsTo->checkAbility('view')])
+            ->checkAbility('update')
             ->get()
     );
 }
