@@ -11,12 +11,32 @@ class Post extends Model
 }
 ```
 
-In your [API resources](https://laravel.com/docs/master/eloquent-resources), add the `ProcessesAbilities` trait.
+In your [API resources](https://laravel.com/docs/master/eloquent-resources), add the 
+`AgilePixels\ResourceAbilities\JsonResource\ProcessesAbilities` trait. Please do note the `JsonResource` namespace.
 
 ```php
-use AgilePixels\ResourceAbilities\ProcessesAbilities;
+use AgilePixels\ResourceAbilities\JsonResource\ProcessesAbilities;
 
 class PostResource extends JsonResource
+{
+    use ProcessesAbilities;
+}
+```
+
+#### Resource Collections
+
+While resources transform a single model into an array, resource collections transform a collection of models into an 
+array. However, it is not absolutely necessary to define a resource collection class for each one of your models since 
+all resources provide a collection method to generate an "ad-hoc" resource collection on the fly. However, if you need 
+to customize the meta data returned with the collection, it is necessary to define your own resource collection. 
+Therefore this package also supports the use of `ResourceCollection` classes. Add the
+`AgilePixels\ResourceAbilities\ResourceCollection\ProcessesAbilities` trait to your class. Note the `ResourceCollection`
+namespace.
+
+```php
+use AgilePixels\ResourceAbilities\ResourceCollection\ProcessesAbilities;
+
+class PostCollection extends ResourceCollection
 {
     use ProcessesAbilities;
 }
@@ -83,7 +103,8 @@ determine whether the user is granted that ability or not. However, some actions
 `viewAny` or `create`. In the Laravel docs, these actions are referred to as [methods without models](https://laravel.com/docs/master/authorization#methods-without-models).
 You might need these abilities when a collection is empty. That's why it doesn't make sense to include these
 abilities on model level, but instead add them to the collection meta. Like when working with resources, these 
-"collection abilities" can be added using both policies and gates. To do so use the `collectionAbilities()` method.
+"collection abilities" can be added using both policies and gates. To do so use the `collectionAbilities()` method in 
+your `JsonResource` class.
 
 #### Collection policy abilities
 
@@ -126,5 +147,21 @@ public static function collection($resource): AnonymousResourceCollection
         'abilities' => self::collectionAbilities($resource, 'viewAny', Post::class)
                             ->add('create)
     ]);
+}
+```
+
+#### Dedicated resource collection classes
+
+If you're using a [dedicated resource collection class](#resource-collections), you don't have to use the static
+`collectionAbilities()` method. You can use the `abilities()` in always the same way as you would in a normal 
+`JsonResource`. However, the tiny difference is that you MUST provide the model class as second argument. 
+
+```php
+public function toArray($request): array
+{
+    return [
+        'data' => $this->collection,
+        'abilities' => $this->abilities(PostPolicy::class, Post::class)
+    ];
 }
 ```

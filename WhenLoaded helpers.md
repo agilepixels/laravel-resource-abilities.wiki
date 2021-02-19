@@ -6,7 +6,7 @@ Let us show you some example resources:
 
 ```php
 use AgilePixels\ResourceAbilities\HasRelationships;
-use AgilePixels\ResourceAbilities\ProcessesAbilities;
+use AgilePixels\ResourceAbilities\JsonResource\ProcessesAbilities;
 
 class PostResource extends JsonResource
 {
@@ -30,7 +30,7 @@ class PostResource extends JsonResource
 
 ```php
 use AgilePixels\ResourceAbilities\HasRelationships;
-use AgilePixels\ResourceAbilities\ProcessesAbilities;
+use AgilePixels\ResourceAbilities\JsonResource\ProcessesAbilities;
 
 class UserResource extends JsonResource
 {
