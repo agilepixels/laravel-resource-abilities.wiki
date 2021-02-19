@@ -62,10 +62,19 @@ public function toArray($request): array
 
 #### Adding multiple gate/policy abilities
 
-It may be the case that you want to add a policy but also some other gates. Or perhaps even multiple policies for one
-model. This may be achieved by passing a closure to the `abilities()` method.
+It may be the case that you want to add a policy but also some other gates. This may be achieved by calling the `add()` 
+method after the `abilities()` method. 
 
-[comment]: <> (TODO Closure)
+```php
+public function toArray($request): array
+{
+    return [
+        'abilities' => $this->abilities('view')
+                            ->add('update')
+                            ->add('delete')
+    ];
+}
+```
 
 ### Collections
 
@@ -106,7 +115,16 @@ public static function collection($resource): AnonymousResourceCollection
 
 #### Adding multiple collection gate/policy abilities
 
-Like [adding multiple abilities](#adding-multiple-gatepolicy-abilities) for a model, it may also be the case that you want the
-same behaviour on collection level. This may be achieved by passing a closure to the `collectionAbilities()` method.
+Like [adding multiple abilities](#adding-multiple-gatepolicy-abilities) for a model, it may also be the case that you 
+want the same behaviour on collection level. This may be achieved by calling the `add()` method after the 
+`collectionAbilities()` method. 
 
-[comment]: <> (TODO Closure)
+```php 
+public static function collection($resource): AnonymousResourceCollection
+{
+    return parent::collection($resource)->additional([
+        'abilities' => self::collectionAbilities($resource, 'viewAny', Post::class)
+                            ->add('create)
+    ]);
+}
+```
