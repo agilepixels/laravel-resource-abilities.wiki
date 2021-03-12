@@ -30,11 +30,16 @@ array. However, it is not absolutely necessary to define a resource collection c
 all resources provide a collection method to generate an "ad-hoc" resource collection on the fly. However, if you need 
 to customize the meta data returned with the collection, it is necessary to define your own resource collection. 
 Therefore this package also supports the use of `ResourceCollection` classes. Add the
-`AgilePixels\ResourceAbilities\ResourceCollection\ProcessesAbilities` trait to your class. Note the `ResourceCollection`
-namespace.
+`AgilePixels\ResourceAbilities\ResourceCollection\ProcessesAbilities` trait to your class. 
+
+> Note the `ResourceCollection` namespace! Also, please be aware that you **MUST** extend our 
+> `AgilePixels\ResourceAbilities\ResourceCollection` class. This class makes sure nested ResourceCollections are also
+> [wrapped](https://laravel.com/docs/master/eloquent-resources#data-wrapping). If nested resource collections wouldn't 
+> be wrapped, the [collection actions](#collections) couldn't be added to the response.
 
 ```php
 use AgilePixels\ResourceAbilities\ResourceCollection\ProcessesAbilities;
+use AgilePixels\ResourceAbilities\ResourceCollection;
 
 class PostCollection extends ResourceCollection
 {
