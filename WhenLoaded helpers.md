@@ -50,6 +50,8 @@ class UserResource extends JsonResource
 }
 ```
 
+## Including a nested to-one relationship
+
 Now, when returning a list of posts, the author won't be added to the `PostResource` response. 
 
 ```php 
@@ -121,5 +123,77 @@ public function index()
             },
         },
     ],
+}
+```
+
+## Including a nested to-many relationship
+
+This package does include a breaking change compared to the way laravel serializes nested collections. Laravel doesn't 
+wrap nested resource collections. However, this package does! If nested resource collections weren't wrapped, we could 
+not add meta data (with abilities for example) to the nested collection. Therefore, please make sure to understand the 
+difference:
+
+```php 
+public function index()
+{
+    return
+        UserResource::make(
+            User::query()
+                ->with('posts')
+                ->first()
+        )
+    ;
+}
+```
+
+The query above results in the following responses:
+
+Our package:
+```json 
+{
+    "data": {
+        "id": 1,
+        "name": "Afton Botsford",
+        "posts": {
+            data: [
+                {
+                    "id": 1,
+                    "title": "Perspiciatis veritatis rerum voluptatem reprehenderit earum rerum quod.",
+                    "slug": "perspiciatis-veritatis-rerum-voluptatem-reprehenderit-earum-rerum-quod",
+                    "published_at": "2018-04-12T23:31:59.000000Z",
+                },
+                {
+                    "id": 2,
+                    "title": "Sed aut dolor consequuntur distinctio.",
+                    "slug": "sed-aut-dolor-consequuntur-distinctio",
+                    "published_at": "2018-02-11T15:01:10.000000Z",
+                },
+            ],
+        },
+    },
+}
+```
+
+Laravel:
+```json 
+{
+    "data": {
+        "id": 1,
+        "name": "Afton Botsford",
+        "posts": [
+            {
+                "id": 1,
+                "title": "Perspiciatis veritatis rerum voluptatem reprehenderit earum rerum quod.",
+                "slug": "perspiciatis-veritatis-rerum-voluptatem-reprehenderit-earum-rerum-quod",
+                "published_at": "2018-04-12T23:31:59.000000Z",
+            },
+            {
+                "id": 2,
+                "title": "Sed aut dolor consequuntur distinctio.",
+                "slug": "sed-aut-dolor-consequuntur-distinctio",
+                "published_at": "2018-02-11T15:01:10.000000Z",
+            },
+        ],
+    },
 }
 ```
